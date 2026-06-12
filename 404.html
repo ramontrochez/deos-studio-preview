@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Deos Ads</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=Outfit:wght@400;500;600;700&display=swap"
+    />
+    <script>
+      // Resolve theme + glass clarity before first paint to avoid a flash.
+      (function () {
+        var t, c;
+        try {
+          t = localStorage.getItem("deos-theme");
+          c = Number(localStorage.getItem("deos-clarity"));
+        } catch (e) {}
+        var dark = t === "dark" || ((!t || t === "system") && matchMedia("(prefers-color-scheme: dark)").matches);
+        document.documentElement.dataset.theme = dark ? "dark" : "light";
+        if (isFinite(c) && c >= 0 && c <= 100) {
+          document.documentElement.style.setProperty("--clarity", String(c / 100));
+        }
+        // Liquid Glass lensing gate. CSS-only gating is impossible: Firefox and
+        // Safari PARSE backdrop-filter: url(#f) (so @supports lies) but never
+        // render SVG filters there (MDN BCD #24110, WebKit bug 245510). Parse
+        // test + engine exclusion is the accepted production approach.
+        var parses = typeof CSS !== "undefined" &&
+          (CSS.supports("backdrop-filter", "url(#liquid-lens)") ||
+           CSS.supports("-webkit-backdrop-filter", "url(#liquid-lens)"));
+        var ua = navigator.userAgent;
+        var isFirefox = /\bFirefox\//.test(ua);
+        var isSafari = /\bSafari\//.test(ua) && !/Chrom(e|ium)|Edg\//.test(ua);
+        if (parses && !isFirefox && !isSafari) {
+          document.documentElement.classList.add("lens");
+        }
+      })();
+    </script>
+    <script type="module" crossorigin src="/deos-studio-preview/assets/index-CA5KKnZl.js"></script>
+    <link rel="stylesheet" crossorigin href="/deos-studio-preview/assets/index-VfwpTIIv.css">
+  </head>
+  <body>
+    <div id="root"></div>
+    <!-- Liquid Glass edge-lensing filters (Chromium renders these via
+         backdrop-filter: url(#...); gated by html.lens above).
+         feImage stretches a displacement map to the element's exact bounds;
+         feDisplacementMap shifts backdrop pixels by scale*(channel-0.5):
+         R = X shift, G = Y shift. The map ramps red horizontally and green
+         vertically so edge pixels sample INWARD (lens magnification, no
+         transparent fringe); a blurred rounded rect of rgb(128,128,0)
+         (= neutral) covers the middle 76%, so only a ~12% bezel band
+         refracts. color-interpolation-filters="sRGB" is REQUIRED (linearRGB
+         gamma-shifts neutral 128 and breaks the flat center).
+         #liquid-lens (scale 60) = large panes; #liquid-lens-sm (scale 20) =
+         small capsules, where 60 would turn backdrop text to mush. -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <defs>
+        <filter id="liquid-lens" x="0" y="0" width="100%" height="100%"
+                filterUnits="objectBoundingBox" primitiveUnits="userSpaceOnUse"
+                color-interpolation-filters="sRGB">
+          <feImage x="0" y="0" width="100%" height="100%" preserveAspectRatio="none" result="map"
+                   href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='300'%20height='300'%3E%20%3Cdefs%3E%20%3ClinearGradient%20id='gx'%20x1='0'%20y1='0'%20x2='1'%20y2='0'%3E%20%3Cstop%20offset='0'%20stop-color='%23F00'/%3E%20%3Cstop%20offset='1'%20stop-color='%23000'/%3E%20%3C/linearGradient%3E%20%3ClinearGradient%20id='gy'%20x1='0'%20y1='0'%20x2='0'%20y2='1'%3E%20%3Cstop%20offset='0'%20stop-color='%230F0'/%3E%20%3Cstop%20offset='1'%20stop-color='%23000'/%3E%20%3C/linearGradient%3E%20%3Cfilter%20id='soft'%20color-interpolation-filters='sRGB'%3E%20%3CfeGaussianBlur%20stdDeviation='9'/%3E%20%3C/filter%3E%20%3C/defs%3E%20%3Crect%20width='300'%20height='300'%20fill='url(%23gx)'/%3E%20%3Crect%20width='300'%20height='300'%20fill='url(%23gy)'%20style='mix-blend-mode:screen'/%3E%20%3Crect%20x='36'%20y='36'%20width='228'%20height='228'%20rx='36'%20fill='rgb(128,128,0)'%20filter='url(%23soft)'/%3E%20%3C/svg%3E"/>
+          <feDisplacementMap in="SourceGraphic" in2="map" scale="60"
+                             xChannelSelector="R" yChannelSelector="G"/>
+        </filter>
+        <filter id="liquid-lens-sm" x="0" y="0" width="100%" height="100%"
+                filterUnits="objectBoundingBox" primitiveUnits="userSpaceOnUse"
+                color-interpolation-filters="sRGB">
+          <feImage x="0" y="0" width="100%" height="100%" preserveAspectRatio="none" result="map"
+                   href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='300'%20height='300'%3E%20%3Cdefs%3E%20%3ClinearGradient%20id='gx'%20x1='0'%20y1='0'%20x2='1'%20y2='0'%3E%20%3Cstop%20offset='0'%20stop-color='%23F00'/%3E%20%3Cstop%20offset='1'%20stop-color='%23000'/%3E%20%3C/linearGradient%3E%20%3ClinearGradient%20id='gy'%20x1='0'%20y1='0'%20x2='0'%20y2='1'%3E%20%3Cstop%20offset='0'%20stop-color='%230F0'/%3E%20%3Cstop%20offset='1'%20stop-color='%23000'/%3E%20%3C/linearGradient%3E%20%3Cfilter%20id='soft'%20color-interpolation-filters='sRGB'%3E%20%3CfeGaussianBlur%20stdDeviation='9'/%3E%20%3C/filter%3E%20%3C/defs%3E%20%3Crect%20width='300'%20height='300'%20fill='url(%23gx)'/%3E%20%3Crect%20width='300'%20height='300'%20fill='url(%23gy)'%20style='mix-blend-mode:screen'/%3E%20%3Crect%20x='36'%20y='36'%20width='228'%20height='228'%20rx='36'%20fill='rgb(128,128,0)'%20filter='url(%23soft)'/%3E%20%3C/svg%3E"/>
+          <feDisplacementMap in="SourceGraphic" in2="map" scale="20"
+                             xChannelSelector="R" yChannelSelector="G"/>
+        </filter>
+      </defs>
+    </svg>
+  </body>
+</html>
